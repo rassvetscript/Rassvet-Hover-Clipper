@@ -1,0 +1,12 @@
+# Build output
+dist/
+*_release/
+*.zip
+
+# Tooling
+__pycache__/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
