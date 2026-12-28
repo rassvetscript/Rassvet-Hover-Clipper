@@ -35,7 +35,6 @@
 
   let hovered = null; // { element, isImage }
   let pointer = null; // { x, y }
-  let lastCopy = null; // { element, markdown }; avoids repeats inside one link
 
   // A link always wins over an image inside it.
   function findTarget(path) {
@@ -80,7 +79,6 @@
     const target = describe(hovered);
     if (!isCopyableUrl(target.url, target.isImage)) return;
 
-    lastCopy = { element: hovered.element, markdown };
     const text = formatTarget(target, { markdown, cleanUrlMode: settings.cleanUrlMode });
     const position = pointer;
     const id = ++copyId;
@@ -179,19 +177,12 @@
     copyHovered(markdown);
   }
 
+  // Only remembers what is under the pointer. Copying always needs a key press,
+  // so moving across a page with Shift held copies nothing.
   function onMouseOver(event) {
     if (!event.isTrusted) return;
-    // Scrolling and layout changes also fire mouseover; only real movement counts.
-    const moved = !pointer || pointer.x !== event.clientX || pointer.y !== event.clientY;
     pointer = { x: event.clientX, y: event.clientY };
     hovered = findTarget(event.composedPath());
-    if (!hovered) lastCopy = null;
-
-    // Reading the modifier from the event means Shift can never get "stuck".
-    if (!hovered || !moved || !event.shiftKey || event.ctrlKey || event.metaKey || event.buttons) return;
-    if (lastCopy?.element === hovered.element && lastCopy.markdown === event.altKey) return;
-    shiftTap = null;
-    copyHovered(event.altKey);
   }
 
   function toggleCleanUrlMode() {
@@ -210,7 +201,7 @@
   addEventListener('mousemove', (event) => { pointer = { x: event.clientX, y: event.clientY }; }, passive);
   addEventListener('mousedown', () => { shiftTap = null; }, passive);
   addEventListener('blur', (event) => { if (event.target === window) shiftTap = null; }, passive);
-  document.documentElement.addEventListener('mouseleave', () => { hovered = lastCopy = null; }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { hovered = null; }, { passive: true });
 
   // ---------------------------------------------------------------- feedback
   // Everything lives in a closed shadow root, so page and extension styles

@@ -1,17 +1,22 @@
 /* Theme */
 
 :root {
+  --width: 320px;
+  --height: 460px;
+  --header: 60px;
+  --gutter: 14px;
+
   --bg-body: #f2f2f7;
   --bg-card: #fff;
   --bg-hover: #ebebf0;
   --bg-header: rgba(242, 242, 247, .7);
-  --text-primary: #333;
+  --text-primary: #1c1c1e;
   --text-secondary: #666;
-  --text-title: #000;
+  --separator: rgba(60, 60, 67, .14);
   --shadow-card: rgba(195, 195, 195, .5);
   --scrollbar-thumb: rgba(0, 0, 0, .2);
   --switch-inactive: #c5c5c7;
-  --switch-active: #ff8479;
+  --accent: #ff8479;
   --focus: #0a66d8;
 }
 
@@ -19,11 +24,11 @@
   :root {
     --bg-body: #1c1c1c;
     --bg-card: #2c2c2c;
-    --bg-hover: #232325;
-    --bg-header: rgba(28, 28, 28, .5);
+    --bg-hover: #363638;
+    --bg-header: rgba(28, 28, 28, .6);
     --text-primary: #fff;
-    --text-secondary: #9a9aa1;
-    --text-title: #fff;
+    --text-secondary: #a0a0a7;
+    --separator: rgba(255, 255, 255, .1);
     --shadow-card: rgba(0, 0, 0, .5);
     --scrollbar-thumb: rgba(255, 255, 255, .2);
     --switch-inactive: #5a5a5e;
@@ -31,17 +36,25 @@
   }
 }
 
-/* Layout: two stacked pages, each with its own scroll area */
+/* Frame
+   The browser sizes the popup window to fit the document, including content
+   waiting off-screen. #app clips the hidden page so the window never changes
+   size. Setting overflow on body would not do: it applies to the viewport. */
 
-body {
-  position: relative;
-  width: 300px;
-  height: 500px;
+html,
+body,
+#app {
+  width: var(--width);
+  height: var(--height);
   margin: 0;
+}
+
+#app {
+  position: relative;
   overflow: hidden;
   background: var(--bg-body);
   color: var(--text-primary);
-  font: 15px/22px system-ui, 'Noto Sans', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans TC', sans-serif;
+  font: 14px/20px system-ui, 'Noto Sans', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans TC', sans-serif;
   user-select: none;
 }
 
@@ -80,10 +93,12 @@ body {
   background: var(--scrollbar-thumb);
 }
 
-/* The content scrolls underneath the 72px translucent header */
+/* The content scrolls underneath the translucent header */
 .page-content {
-  margin-top: -72px;
-  padding: 85px 13px 20px;
+  display: grid;
+  gap: 14px;
+  margin-top: calc(-1 * var(--header));
+  padding: calc(var(--header) + 4px) var(--gutter) var(--gutter);
 }
 
 /* Header */
@@ -94,28 +109,24 @@ body {
   z-index: 1;
   display: grid;
   place-items: center;
-  box-sizing: border-box;
-  height: 72px;
-  padding: 22px 13px 10px;
+  height: var(--header);
   background: var(--bg-header);
   backdrop-filter: blur(8px) saturate(150%);
 }
 
 h1 {
   margin: 0;
-  color: var(--text-title);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 22px;
 }
 
 .back-button {
   position: absolute;
-  left: 13px;
-  top: 22px;
+  left: var(--gutter);
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -127,29 +138,30 @@ h1 {
 
 .back-button img {
   display: block;
-  height: 16px;
+  height: 15px;
   margin-right: 2px;
 }
 
-/* Settings */
+/* Cards hold related rows, separated by hairlines */
 
-.setting-group + .setting-group,
-.about-card + .setting-group {
-  margin-top: 18px;
-}
-
-.setting-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 13px 16px 13px 15px;
-  border: 0;
-  border-radius: 10px;
+.card {
+  overflow: hidden;
+  border-radius: 12px;
   background: var(--bg-card);
   box-shadow: 0 1px 2px var(--shadow-card);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -157,25 +169,53 @@ h1 {
   transition: background .2s;
 }
 
-.setting-row:hover,
+.row + .row::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 14px;
+  height: 1px;
+  background: var(--separator);
+}
+
+.row:hover,
 .back-button:hover {
   background: var(--bg-hover);
 }
 
-button:focus-visible,
-.setting-row:has(:focus-visible) {
+.row:focus-visible,
+.row:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.back-button:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.description-text {
-  margin: 6px 14px 0;
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.4;
+.row-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.description-text:lang(ko) {
+.row-text > * {
+  display: block;
+}
+
+.row-text > [hidden] {
+  display: none;
+}
+
+small {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+:lang(ko) small {
   word-break: keep-all;
 }
 
@@ -185,12 +225,17 @@ button:focus-visible,
   height: 12px;
 }
 
+kbd {
+  color: var(--text-secondary);
+  font: inherit;
+}
+
 /* Toggle switch */
 
 .switch {
   position: relative;
   flex: none;
-  width: 55px;
+  width: 50px;
   height: 22px;
 }
 
@@ -212,7 +257,7 @@ button:focus-visible,
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 30px;
+  width: 28px;
   height: 18px;
   border-radius: 100px;
   background: #fff;
@@ -220,40 +265,29 @@ button:focus-visible,
 }
 
 input:checked + .slider {
-  background: var(--switch-active);
+  background: var(--accent);
 }
 
 input:checked + .slider::before {
-  transform: translateX(21px);
+  transform: translateX(18px);
 }
 
 /* About */
 
-.about-card {
-  padding: 32px 0 28px;
-  border-radius: 10px;
-  background: var(--bg-card);
-  box-shadow: 0 1px 2px var(--shadow-card);
-  text-align: center;
-}
-
-.about-icon {
-  display: block;
-  margin: 0 auto 24px;
-}
-
-.about-title {
-  margin-bottom: 4px;
-  color: var(--text-title);
-  font-size: 22px;
-  font-weight: bold;
-  line-height: 30px;
-}
-
-.about-corp {
-  margin-bottom: 10px;
+.about {
+  display: grid;
+  justify-items: center;
+  padding: 4px 0 6px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.about strong {
+  margin: 8px 0 2px;
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,5 @@
 // End-to-end test: installs the real extension in a headless Chromium browser
+// (Comet first, then Chrome or Edge), using a temporary profile,
 // and drives it with trusted input. No dependencies.
 //
 //   node tests/browser.js [path-to-browser] [--screenshots <folder>]
@@ -15,12 +16,15 @@ const args = process.argv.slice(2);
 const shotIndex = args.indexOf('--screenshots');
 const shotDir = shotIndex >= 0 ? path.resolve(args.splice(shotIndex, 2)[1]) : null;
 const browserPath = args[0] ?? [
+  'C:/Program Files/Perplexity/Comet/Application/comet.exe',
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Perplexity/Comet/Application/comet.exe'),
+  '/Applications/Comet.app/Contents/MacOS/Comet',
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome',
   '/usr/bin/chromium',
-].find(fs.existsSync);
+].filter(Boolean).find(fs.existsSync);
 
 const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const PAGE = `<!doctype html><meta charset="utf-8"><style>
@@ -219,10 +223,17 @@ async function main() {
       assert.equal((await takeWrites()).length, 1);
     });
 
-    await check('Moving onto a link with Shift held copies it', async () => {
-      await hover('empty', SHIFT);
-      await hover('link', SHIFT);
+    await check('Moving across links with Shift held copies nothing more', async () => {
+      await hover('link');
+      await key('rawKeyDown', 'Shift', 'ShiftLeft', SHIFT);
+      for (const id of ['html', 'empty', 'linked', 'image', 'link']) await hover(id, SHIFT);
+      await key('keyUp', 'Shift', 'ShiftLeft');
       assert.deepEqual(await takeWrites(), ['https://e.com/post/1']);
+      await hover('empty');
+      await key('rawKeyDown', 'Shift', 'ShiftLeft', SHIFT);
+      await hover('link', SHIFT);
+      await key('keyUp', 'Shift', 'ShiftLeft');
+      assert.deepEqual(await takeWrites(), []);
     });
 
     await check('Shift released in another window does not get stuck', async () => {
@@ -348,10 +359,24 @@ async function main() {
       fs.writeFileSync(path.join(shotDir, `${name}.png`), data, 'base64');
     }
 
-    await check('Popup shows, saves and navigates', async () => {
-      const { session } = await openPage(`chrome-extension://${extensionId}/popup.html`);
+    // A popup opened in a tab does not size itself, so use the real popup window.
+    async function openPopup() {
+      const helper = await openPage(`chrome-extension://${extensionId}/popup.html`);
+      await cdp.send('Runtime.evaluate', {
+        expression: `chrome.windows.create({ url: 'about:blank', focused: true, width: 1000, height: 800 })
+          .then(async (w) => { await new Promise((r) => setTimeout(r, 1000)); await chrome.action.openPopup({ windowId: w.id }); })`,
+        awaitPromise: true, userGesture: true,
+      }, helper.session);
+      const target = await until(async () => (await cdp.send('Target.getTargets')).targetInfos
+        .find(({ url, targetId }) => url.endsWith(`${extensionId}/popup.html`) && targetId !== helper.targetId), 'popup window');
+      const session = await attach(target.targetId);
+      await until(() => evaluate(session, 'document.readyState === "complete"'), 'popup');
+      return session;
+    }
+
+    await check('Popup shows, saves and navigates at a constant size', async () => {
+      const session = await openPopup();
       const popup = (expression) => evaluate(session, expression);
-      await cdp.send('Emulation.setDeviceMetricsOverride', { width: 300, height: 500, deviceScaleFactor: 2, mobile: false }, session);
       const states = () => popup('[...document.querySelectorAll("[data-setting]")].map((t) => t.checked)');
       await until(async () => (await states()).every(Boolean), 'loaded settings');
       assert.equal(await popup('[...document.querySelectorAll("[data-i18n]")].every((e) => e.textContent)'), true);
@@ -361,19 +386,27 @@ async function main() {
       await until(async () => (await popup('chrome.storage.local.get().then((s) => s.cleanUrlMode)')) === false, 'saved setting');
       await popup('document.querySelector("[data-setting=cleanUrlMode]").click()');
 
+      const sizes = new Set();
+      const watchSize = async () => {
+        for (let i = 0; i < 12; i++) {
+          sizes.add(await popup('`${innerWidth}x${innerHeight} content ${document.documentElement.scrollWidth}x${document.documentElement.scrollHeight}`'));
+          await sleep(50);
+        }
+      };
       for (const scheme of ['light', 'dark']) {
         await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] }, session);
-        await sleep(500);
+        await watchSize();
         if (shotDir) await screenshot(session, `popup-${scheme}`);
         await popup('document.getElementById("open-about").click()');
-        await sleep(500);
+        await watchSize();
         assert.deepEqual(await popup('[document.getElementById("main-page").inert, document.getElementById("about-page").inert]'), [true, false]);
         assert.equal(await popup('[...document.images].every((i) => i.complete && i.naturalWidth)'), true);
         if (shotDir) await screenshot(session, `about-${scheme}`);
         await popup('document.getElementById("close-about").click()');
-        await sleep(400);
+        await watchSize();
         assert.equal(await popup('document.getElementById("about-page").inert'), true);
       }
+      assert.deepEqual([...sizes], ['320x460 content 320x460']);
     });
 
     console.log(`\n${results.filter(Boolean).length}/${results.length} passed (${(await cdp.send('Browser.getVersion')).product})`);
@@ -383,7 +416,11 @@ async function main() {
     browser.kill();
     server.close();
     await sleep(500);
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+    } catch (error) {
+      console.warn(`Could not delete the temporary profile ${profile}: ${error.code}`);
+    }
   }
 }
 

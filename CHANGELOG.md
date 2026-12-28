@@ -6,7 +6,12 @@ file dates. Since 1.8.5, released sources are available through the git tags.
 
 ## 1.11
 
-- **1.11.0** (unreleased)
+- **1.11.1** (unreleased)
+  - Fixed: moving across a page with Shift held no longer copies every link. Each copy needs its own key press.
+  - Fixed: the settings page of the popup was wider than the About page. Introduced in 1.11.0; 1.10.2 also widened briefly when going back.
+  - Changed: redesigned the popup with grouped cards, a constant 320 × 460 size and the assigned shortcut shown in place.
+  - Internal: browser tests use Comet by default and check the real popup window.
+- **1.11.0** (not published)
   - Added: image URLs can be copied, with a popup switch to turn this off. Links win over images inside them, and image URLs keep their parameters.
   - Added: Alt can be pressed before or after Shift for Markdown. Links in SVG and open web components work.
   - Fixed: typing with Shift in a text field no longer overwrites the clipboard. A lone Shift tap there still copies.

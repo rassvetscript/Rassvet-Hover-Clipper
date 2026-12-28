@@ -14,9 +14,9 @@ the same page look like several different URLs. Clean URL mode exists to solve t
 | Hover a link + `Shift` | Copies the URL |
 | Hover an image without a link + `Shift` | Copies the image URL |
 | `Alt+Shift` (`Option+Shift` on macOS) | Copies as Markdown: `[text](URL)` or `![alt](URL)` |
-| Keep `Shift` held and move across links | Copies each link once |
 | `Alt+C` or `Alt+Shift+C` | Turns Clean URL mode on or off |
 
+Each press copies once; moving the pointer with `Shift` held copies nothing.
 While you are typing in a text field, `Shift` copies only when tapped on its own.
 
 **Clean URL mode** is on by default and removes everything from the first `?`:
@@ -46,7 +46,7 @@ Requires Node.js 22+ and Python 3 with PyYAML. There are no npm packages to inst
 
 ```sh
 npm test              # unit tests
-npm run test:browser  # installs the extension in headless Chrome or Edge and tests it
+npm run test:browser  # installs the extension in headless Comet (or Chrome, Edge) and tests it
 npm run i18n          # regenerate extension/_locales
 npm run build         # create dist/hover-clipper-<version>.zip for the store
 ```

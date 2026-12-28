@@ -14,9 +14,9 @@ Hitomi Downloader의 보조 도구로 시작했습니다. 매개변수만 바뀌
 | 링크에 마우스를 올리고 `Shift` | URL 복사 |
 | 링크가 없는 이미지에 마우스를 올리고 `Shift` | 이미지 URL 복사 |
 | `Alt+Shift`(macOS는 `Option+Shift`) | 마크다운 `[텍스트](URL)` 또는 `![설명](URL)`로 복사 |
-| `Shift`를 누른 채 여러 링크로 이동 | 링크마다 한 번씩 복사 |
 | `Alt+C` 또는 `Alt+Shift+C` | Clean URL 모드 켜기/끄기 |
 
+한 번 누를 때 한 번만 복사하며, `Shift`를 누른 채 커서를 움직여도 복사되지 않습니다.
 입력창에 글을 쓰는 동안에는 `Shift`만 단독으로 눌렀다 뗄 때만 복사합니다.
 
 **Clean URL 모드**는 기본으로 켜져 있으며 첫 `?`부터 뒤를 모두 제거합니다.
@@ -46,7 +46,7 @@ Node.js 22 이상과 Python 3(PyYAML)이 필요합니다. 따로 설치할 npm �
 
 ```sh
 npm test              # 단위 테스트
-npm run test:browser  # 화면 없는 Chrome/Edge에 실제로 설치해 테스트
+npm run test:browser  # 화면 없는 Comet(없으면 Chrome, Edge)에 실제로 설치해 테스트
 npm run i18n          # extension/_locales 다시 생성
 npm run build         # 스토어 제출용 dist/hover-clipper-<버전>.zip 생성
 ```

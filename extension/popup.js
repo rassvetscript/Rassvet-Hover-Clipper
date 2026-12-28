@@ -12,6 +12,15 @@ for (const element of document.querySelectorAll('[data-i18n-label]')) {
 }
 document.getElementById('version').textContent = chrome.runtime.getManifest().version;
 
+// Show the assigned shortcut, or explain how to set one
+chrome.commands.getAll().then((commands) => {
+  const shortcut = commands.find(({ name }) => name === 'togglecleanurl')?.shortcut;
+  const label = document.getElementById('shortcut');
+  label.textContent = shortcut;
+  label.hidden = !shortcut;
+  document.getElementById('shortcut-hint').hidden = Boolean(shortcut);
+});
+
 // Settings
 const toggles = document.querySelectorAll('[data-setting]');
 
@@ -51,7 +60,7 @@ const openButton = document.getElementById('open-about');
 const closeButton = document.getElementById('close-about');
 
 function showAbout(show) {
-  document.body.classList.toggle('about-open', show);
+  document.getElementById('app').classList.toggle('about-open', show);
   mainPage.inert = show;
   aboutPage.inert = !show;
   (show ? closeButton : openButton).focus({ preventScroll: true });
