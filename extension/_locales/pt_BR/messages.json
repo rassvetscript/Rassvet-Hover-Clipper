@@ -1,0 +1,71 @@
+{
+  "extensionName": {
+    "message": "Rassvet Hover Clipper"
+  },
+  "extensionDescription": {
+    "message": "Copie links facilmente — passe o mouse, pressione Shift e pronto."
+  },
+  "togglecleanurlmode": {
+    "message": "Alternar modo Clean URL"
+  },
+  "settings": {
+    "message": "Configurações"
+  },
+  "cleanUrlMode": {
+    "message": "Modo URL limpo"
+  },
+  "cleanUrlDescription": {
+    "message": "Consultas e parâmetros são removidos da URL copiada."
+  },
+  "cleanUrlModeOn": {
+    "message": "ATIVADO"
+  },
+  "cleanUrlModeOff": {
+    "message": "DESATIVADO"
+  },
+  "contactSupport": {
+    "message": "Contatar suporte"
+  },
+  "contactSupportDescription": {
+    "message": "Precisa de ajuda ou tem feedback? Envie-nos um e-mail a qualquer momento."
+  },
+  "donate": {
+    "message": "Doar"
+  },
+  "donateDescription": {
+    "message": "Espero que este programa tenha sido útil. Um único donut significa muito para o desenvolvedor."
+  },
+  "aboutinfo": {
+    "message": "Sobre"
+  },
+  "settingShortcut": {
+    "message": "Configuração de atalho"
+  },
+  "settingShortcutDescription": {
+    "message": "De acordo com a política do Chromium, os atalhos de teclado devem ser configurados manualmente por padrão."
+  },
+  "notificationTitle": {
+    "message": "Hover Clipper está pronto"
+  },
+  "notificationMessage": {
+    "message": "Em alguns navegadores Chromium, os atalhos podem não ser atribuídos automaticamente. Defina Alt+C manualmente."
+  },
+  "softwareVersion": {
+    "message": "Versão"
+  },
+  "officialWebsite": {
+    "message": "Site oficial"
+  },
+  "copyImages": {
+    "message": "Copiar URL de imagens"
+  },
+  "copyImagesDescription": {
+    "message": "Também funciona em imagens sem link. As URLs de imagens mantêm seus parâmetros."
+  },
+  "copyFailed": {
+    "message": "Não foi possível copiar"
+  },
+  "back": {
+    "message": "Voltar"
+  }
+}

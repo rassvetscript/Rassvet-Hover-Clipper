@@ -12,12 +12,17 @@ the same page look like several different URLs. Clean URL mode exists to solve t
 | Action | Result |
 | --- | --- |
 | Hover a link + `Shift` | Copies the URL |
-| Hold `Alt` (`Option` on macOS), then `Shift` | Copies `[text](URL)` |
-| `Alt+C` | Turns Clean URL mode on or off |
+| Hover an image without a link + `Shift` | Copies the image URL |
+| `Alt+Shift` (`Option+Shift` on macOS) | Copies as Markdown: `[text](URL)` or `![alt](URL)` |
+| Keep `Shift` held and move across links | Copies each link once |
+| `Alt+C` or `Alt+Shift+C` | Turns Clean URL mode on or off |
+
+While you are typing in a text field, `Shift` copies only when tapped on its own.
 
 **Clean URL mode** is on by default and removes everything from the first `?`:
 `https://example.com/post/1?from=feed` becomes `https://example.com/post/1`.
 Turn it off for sites that identify pages by a parameter, such as `watch?v=...`.
+Image URLs always keep their parameters.
 
 If `Alt+C` does not work, assign it at `chrome://extensions/shortcuts`.
 
@@ -25,19 +30,30 @@ If `Alt+C` does not work, assign it at `chrome://extensions/shortcuts`.
 
 1. Download or clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select this folder.
+3. Click **Load unpacked** and select the `extension` folder.
 
 ## Development
 
-| File | Role |
+| Path | Role |
 | --- | --- |
-| `content.js`, `styles.css` | Hover detection, copying and toasts on web pages |
-| `popup.html`, `popup.css`, `popup.js` | Settings popup |
-| `background.js` | `Alt+C` command and first-install guidance |
-| `source.yaml` | Source text for all 12 locales |
-| `build_i18n.py` | Generates `_locales/` from `source.yaml` (requires PyYAML) |
-| `prepare_release.py` | Creates a comment-free release copy |
+| `extension/core.js` | Default settings, URL and Markdown formatting |
+| `extension/content.js` | Hover detection, copying and on-page messages |
+| `extension/popup.*` | Settings popup |
+| `extension/background.js` | `Alt+C` command and first-install guidance |
+| `tools/source.yaml` | Source text for all 12 locales; edit this, not `_locales/` |
+
+Requires Node.js 22+ and Python 3 with PyYAML. There are no npm packages to install.
+
+```sh
+npm test              # unit tests
+npm run test:browser  # installs the extension in headless Chrome or Edge and tests it
+npm run i18n          # regenerate extension/_locales
+npm run build         # create dist/hover-clipper-<version>.zip for the store
+```
+
+To release, update `version` in `extension/manifest.json` and `CHANGELOG.md`, then run
+`npm run build`. Keep the `Privacy Policy` file name: the store listing links to it.
 
 ## License
 
-MIT, as declared by the author.
+[MIT](LICENSE)

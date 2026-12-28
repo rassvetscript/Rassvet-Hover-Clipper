@@ -4,6 +4,22 @@ Newest first. Entries marked † were missing from the original changelog and we
 reconstructed by comparing the archived source of each version; their dates are
 file dates. Since 1.8.5, released sources are available through the git tags.
 
+## 1.11
+
+- **1.11.0** (unreleased)
+  - Added: image URLs can be copied, with a popup switch to turn this off. Links win over images inside them, and image URLs keep their parameters.
+  - Added: Alt can be pressed before or after Shift for Markdown. Links in SVG and open web components work.
+  - Fixed: typing with Shift in a text field no longer overwrites the clipboard. A lone Shift tap there still copies.
+  - Fixed: holding Shift no longer copies repeatedly, and Shift no longer stays active after switching windows.
+  - Fixed: the first mode toggle after installation had no effect, and other open tabs kept the old mode.
+  - Fixed: failed copies are reported as failures, and links without a URL no longer empty the clipboard.
+  - Fixed: the extension stopped working on pages that block storage access.
+  - Security: link text is no longer interpreted as HTML, and page scripts can no longer trigger a copy.
+  - Changed: on-page messages are isolated, so they no longer restyle websites.
+  - Changed: removed the Google Fonts request and the `tabs` permission; lowered the minimum Chrome version from 140 to 120.
+  - Changed: shortcut settings open after installation only if Alt+C was not assigned.
+  - Internal: rewrote the content script, moved the extension into `extension/`, and added unit and browser tests.
+
 ## 1.10
 
 - **1.10.2** (2025-10-27) † Removed unused popup styles. Chrome Web Store release (2025-10-28).

@@ -1,0 +1,71 @@
+{
+  "extensionName": {
+    "message": "Rassvet Hover Clipper"
+  },
+  "extensionDescription": {
+    "message": "Легко копируйте ссылки — наведи курсор, нажми Shift, и готово."
+  },
+  "togglecleanurlmode": {
+    "message": "Переключить режим Clean URL"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "cleanUrlMode": {
+    "message": "Режим очистки URL"
+  },
+  "cleanUrlDescription": {
+    "message": "Из скопированного URL удаляются параметры и строки запроса."
+  },
+  "cleanUrlModeOn": {
+    "message": "ВКЛ"
+  },
+  "cleanUrlModeOff": {
+    "message": "ВЫКЛ"
+  },
+  "contactSupport": {
+    "message": "Связаться с поддержкой"
+  },
+  "contactSupportDescription": {
+    "message": "Нужна помощь или есть отзыв? Напишите нам на почту в любое время."
+  },
+  "donate": {
+    "message": "Пожертвовать"
+  },
+  "donateDescription": {
+    "message": "Надеюсь, эта программа была полезна. Один пончик — большая поддержка для разработчика."
+  },
+  "aboutinfo": {
+    "message": "Информация"
+  },
+  "settingShortcut": {
+    "message": "Настройка сочетания клавиш"
+  },
+  "settingShortcutDescription": {
+    "message": "Согласно политике Chromium, сочетания клавиш по умолчанию задаются вручную."
+  },
+  "notificationTitle": {
+    "message": "Hover Clipper готов к использованию"
+  },
+  "notificationMessage": {
+    "message": "В некоторых браузерах на Chromium сочетания клавиш могут не назначаться автоматически. Установите Alt+C вручную."
+  },
+  "softwareVersion": {
+    "message": "Версия"
+  },
+  "officialWebsite": {
+    "message": "Официальный сайт"
+  },
+  "copyImages": {
+    "message": "Копировать URL изображений"
+  },
+  "copyImagesDescription": {
+    "message": "Работает и с изображениями без ссылки. Параметры в URL изображений сохраняются."
+  },
+  "copyFailed": {
+    "message": "Не удалось скопировать"
+  },
+  "back": {
+    "message": "Назад"
+  }
+}

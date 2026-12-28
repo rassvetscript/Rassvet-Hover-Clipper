@@ -1,0 +1,71 @@
+{
+  "extensionName": {
+    "message": "Rassvet Hover Clipper"
+  },
+  "extensionDescription": {
+    "message": "轻松复制链接——悬停并按下 Shift 键即可。"
+  },
+  "togglecleanurlmode": {
+    "message": "切换净化 URL 模式"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "cleanUrlMode": {
+    "message": "净化 URL 模式"
+  },
+  "cleanUrlDescription": {
+    "message": "复制链接时将移除查询参数。"
+  },
+  "cleanUrlModeOn": {
+    "message": "启用"
+  },
+  "cleanUrlModeOff": {
+    "message": "禁用"
+  },
+  "contactSupport": {
+    "message": "联系支持"
+  },
+  "contactSupportDescription": {
+    "message": "需要帮助或有反馈？随时给我们发送电子邮件。"
+  },
+  "donate": {
+    "message": "捐赠"
+  },
+  "donateDescription": {
+    "message": "希望这个程序对您有帮助。一个甜甜圈对开发者来说意义重大。"
+  },
+  "aboutinfo": {
+    "message": "关于"
+  },
+  "settingShortcut": {
+    "message": "快捷键设置"
+  },
+  "settingShortcutDescription": {
+    "message": "根据 Chromium 政策，键盘快捷键默认必须手动设置。"
+  },
+  "notificationTitle": {
+    "message": "Hover Clipper 已就绪"
+  },
+  "notificationMessage": {
+    "message": "在部分 Chromium 浏览器中，快捷键可能不会自动分配。请手动设置 Alt+C。"
+  },
+  "softwareVersion": {
+    "message": "版本"
+  },
+  "officialWebsite": {
+    "message": "官方网站"
+  },
+  "copyImages": {
+    "message": "复制图片 URL"
+  },
+  "copyImagesDescription": {
+    "message": "也适用于没有链接的图片。图片 URL 会保留参数。"
+  },
+  "copyFailed": {
+    "message": "复制失败"
+  },
+  "back": {
+    "message": "返回"
+  }
+}

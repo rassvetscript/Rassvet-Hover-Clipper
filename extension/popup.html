@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Rassvet Hover Clipper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <main id="main-page" class="page">
+    <header class="header">
+      <h1 data-i18n="settings"></h1>
+    </header>
+    <div class="page-content">
+      <section class="setting-group">
+        <label class="setting-row">
+          <span class="setting-label" data-i18n="cleanUrlMode"></span>
+          <span class="switch">
+            <input type="checkbox" data-setting="cleanUrlMode">
+            <span class="slider"></span>
+          </span>
+        </label>
+        <p class="description-text" data-i18n="cleanUrlDescription"></p>
+      </section>
+
+      <section class="setting-group">
+        <label class="setting-row">
+          <span class="setting-label" data-i18n="copyImages"></span>
+          <span class="switch">
+            <input type="checkbox" data-setting="copyImages">
+            <span class="slider"></span>
+          </span>
+        </label>
+        <p class="description-text" data-i18n="copyImagesDescription"></p>
+      </section>
+
+      <section class="setting-group">
+        <button type="button" class="setting-row" data-url="chrome://extensions/shortcuts">
+          <span class="setting-label" data-i18n="settingShortcut"></span>
+          <picture>
+            <source srcset="icons/arrow-right(dark).svg" media="(prefers-color-scheme: dark)">
+            <img class="row-icon" src="icons/arrow-right(light).svg" alt="">
+          </picture>
+        </button>
+        <p class="description-text" data-i18n="settingShortcutDescription"></p>
+      </section>
+
+      <section class="setting-group">
+        <button type="button" class="setting-row" id="open-about">
+          <span class="setting-label" data-i18n="aboutinfo"></span>
+          <picture>
+            <source srcset="icons/arrow-right(dark).svg" media="(prefers-color-scheme: dark)">
+            <img class="row-icon" src="icons/arrow-right(light).svg" alt="">
+          </picture>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <section id="about-page" class="page" inert>
+    <header class="header">
+      <button type="button" class="back-button" id="close-about" data-i18n-label="back">
+        <picture>
+          <source srcset="icons/headerarrow-left(dark).svg" media="(prefers-color-scheme: dark)">
+          <img src="icons/headerarrow-left(light).svg" alt="">
+        </picture>
+      </button>
+      <h1 data-i18n="aboutinfo"></h1>
+    </header>
+    <div class="page-content">
+      <div class="about-card">
+        <img class="about-icon" src="icons/icon256.png" alt="" width="100" height="100">
+        <div class="about-title">Hover Clipper</div>
+        <div class="about-corp">© 2025–2026 Rassvet Script</div>
+        <div><span data-i18n="softwareVersion"></span> <span id="version"></span></div>
+      </div>
+
+      <section class="setting-group">
+        <button type="button" class="setting-row" data-url="mailto:rassvetscript@gmail.com">
+          <span class="setting-label" data-i18n="contactSupport"></span>
+          <picture>
+            <source srcset="icons/external-link(dark).svg" media="(prefers-color-scheme: dark)">
+            <img class="row-icon" src="icons/external-link(light).svg" alt="">
+          </picture>
+        </button>
+        <p class="description-text" data-i18n="contactSupportDescription"></p>
+      </section>
+
+      <section class="setting-group">
+        <button type="button" class="setting-row" data-url="https://www.patreon.com/c/RassvetScript/membership">
+          <span class="setting-label" data-i18n="donate"></span>
+          <picture>
+            <source srcset="icons/external-link(dark).svg" media="(prefers-color-scheme: dark)">
+            <img class="row-icon" src="icons/external-link(light).svg" alt="">
+          </picture>
+        </button>
+        <p class="description-text" data-i18n="donateDescription"></p>
+      </section>
+
+      <section class="setting-group">
+        <button type="button" class="setting-row" data-url="https://github.com/rassvetscript/Rassvet-Hover-Clipper">
+          <span class="setting-label" data-i18n="officialWebsite"></span>
+          <picture>
+            <source srcset="icons/external-link(dark).svg" media="(prefers-color-scheme: dark)">
+            <img class="row-icon" src="icons/external-link(light).svg" alt="">
+          </picture>
+        </button>
+      </section>
+    </div>
+  </section>
+
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

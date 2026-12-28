@@ -1,0 +1,71 @@
+{
+  "extensionName": {
+    "message": "Rassvet Hover Clipper"
+  },
+  "extensionDescription": {
+    "message": "Kopiere Links mühelos — bewege den Mauszeiger, drücke Shift, fertig."
+  },
+  "togglecleanurlmode": {
+    "message": "Clean URL-Modus umschalten"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "cleanUrlMode": {
+    "message": "Clean URL-Modus"
+  },
+  "cleanUrlDescription": {
+    "message": "Abfragen und Parameter werden aus der kopierten URL entfernt."
+  },
+  "cleanUrlModeOn": {
+    "message": "AN"
+  },
+  "cleanUrlModeOff": {
+    "message": "AUS"
+  },
+  "contactSupport": {
+    "message": "Support kontaktieren"
+  },
+  "contactSupportDescription": {
+    "message": "Hilfe oder Feedback? Senden Sie uns jederzeit eine E-Mail."
+  },
+  "donate": {
+    "message": "Spenden"
+  },
+  "donateDescription": {
+    "message": "Ich hoffe, dieses Programm war hilfreich. Ein einzelner Donut bedeutet dem Entwickler viel."
+  },
+  "aboutinfo": {
+    "message": "Über"
+  },
+  "settingShortcut": {
+    "message": "Tastenkürzel einstellen"
+  },
+  "settingShortcutDescription": {
+    "message": "Gemäß der Chromium-Richtlinie müssen Tastenkombinationen standardmäßig manuell festgelegt werden."
+  },
+  "notificationTitle": {
+    "message": "Hover Clipper ist jetzt bereit"
+  },
+  "notificationMessage": {
+    "message": "In einigen Chromium-Browsern werden Tastenkürzel möglicherweise nicht automatisch zugewiesen. Bitte lege Alt+C manuell fest."
+  },
+  "softwareVersion": {
+    "message": "Version"
+  },
+  "officialWebsite": {
+    "message": "Offizielle Website"
+  },
+  "copyImages": {
+    "message": "Bild-URLs kopieren"
+  },
+  "copyImagesDescription": {
+    "message": "Funktioniert auch bei Bildern ohne Link. Bild-URLs behalten ihre Parameter."
+  },
+  "copyFailed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "back": {
+    "message": "Zurück"
+  }
+}

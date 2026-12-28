@@ -1,0 +1,71 @@
+{
+  "extensionName": {
+    "message": "Rassvet Hover Clipper"
+  },
+  "extensionDescription": {
+    "message": "Copiez des liens en toute simplicité — survolez, appuyez sur Shift, et c'est fait."
+  },
+  "togglecleanurlmode": {
+    "message": "Basculer le mode Clean URL"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "cleanUrlMode": {
+    "message": "Mode URL épurée"
+  },
+  "cleanUrlDescription": {
+    "message": "Les requêtes et paramètres sont supprimés de l'URL copiée."
+  },
+  "cleanUrlModeOn": {
+    "message": "ACTIVÉ"
+  },
+  "cleanUrlModeOff": {
+    "message": "DÉSACTIVÉ"
+  },
+  "contactSupport": {
+    "message": "Contacter le support"
+  },
+  "contactSupportDescription": {
+    "message": "Besoin d'aide ou de retours ? Envoyez-nous un e-mail à tout moment."
+  },
+  "donate": {
+    "message": "Faire un don"
+  },
+  "donateDescription": {
+    "message": "J'espère que ce programme vous a été utile. Un seul donut compte beaucoup pour le développeur."
+  },
+  "aboutinfo": {
+    "message": "À propos"
+  },
+  "settingShortcut": {
+    "message": "Configuration du raccourci"
+  },
+  "settingShortcutDescription": {
+    "message": "Selon la politique de Chromium, les raccourcis clavier doivent être configurés manuellement par défaut."
+  },
+  "notificationTitle": {
+    "message": "Hover Clipper est prêt"
+  },
+  "notificationMessage": {
+    "message": "Dans certains navigateurs Chromium, les raccourcis peuvent ne pas être attribués automatiquement. Veuillez définir Alt+C manuellement."
+  },
+  "softwareVersion": {
+    "message": "Version"
+  },
+  "officialWebsite": {
+    "message": "Site officiel"
+  },
+  "copyImages": {
+    "message": "Copier l'URL des images"
+  },
+  "copyImagesDescription": {
+    "message": "Fonctionne aussi sur les images sans lien. Les URL d'images conservent leurs paramètres."
+  },
+  "copyFailed": {
+    "message": "Échec de la copie"
+  },
+  "back": {
+    "message": "Retour"
+  }
+}
