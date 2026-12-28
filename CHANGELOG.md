@@ -6,7 +6,9 @@ file dates. Since 1.8.5, released sources are available through the git tags.
 
 ## 1.11
 
-- **1.11.1** (unreleased)
+- **1.11.2** (unreleased)
+  - Changed: dividers inside popup cards are inset equally on both sides.
+- **1.11.1** (not published)
   - Fixed: moving across a page with Shift held no longer copies every link. Each copy needs its own key press.
   - Fixed: the settings page of the popup was wider than the About page. Introduced in 1.11.0; 1.10.2 also widened briefly when going back.
   - Changed: redesigned the popup with grouped cards, a constant 320 × 460 size and the assigned shortcut shown in place.

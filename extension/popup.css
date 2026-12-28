@@ -172,7 +172,7 @@ h1 {
 .row + .row::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 14px;
+  inset: 0 14px auto;
   height: 1px;
   background: var(--separator);
 }
